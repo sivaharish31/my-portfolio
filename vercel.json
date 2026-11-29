@@ -1,1 +1,7 @@
-{"git":{"deploymentEnabled":{"portfolio-data":false}}}
+{
+  "git": {
+    "deploymentEnabled": {
+      "portfolio-data": false
+    }
+  }
+}
