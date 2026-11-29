@@ -43,12 +43,24 @@ jobs:
             --out data-branch/portfolio-snapshot.json \
             --compare data-branch/portfolio-snapshot.json
 
+      - name: Ensure Vercel deployment exclusion on portfolio-data
+        run: |
+          cat <<'EOF' > data-branch/vercel.json
+          {
+            "git": {
+              "deploymentEnabled": {
+                "portfolio-data": false
+              }
+            }
+          }
+          EOF
+
       - name: Commit and push only if snapshot changed
         run: |
           cd data-branch
           if [ -n "$(git status --porcelain)" ]; then
-            git add portfolio-snapshot.json
-            git commit -m "chore(data): sync 6-platform snapshot [skip ci]"
+            git add portfolio-snapshot.json vercel.json
+            git commit -m "chore(data): sync 6-platform snapshot [skip ci] [vercel skip]"
             git push origin portfolio-data
           else
             echo "No changes detected in portfolio snapshot; skipping commit and push."
