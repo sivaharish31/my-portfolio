@@ -1,6 +1,6 @@
 import { useRef, useLayoutEffect, useEffect } from "react";
 import { motion } from "motion/react";
-import { Mail, ChevronRight, Flame } from "lucide-react";
+import { Mail, ChevronRight, Flame, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, CodolioIcon } from "./icons";
 import { config } from "../data/portfolio";
 import { useSmoothScroll } from "../hooks/useSmoothScroll";
@@ -240,8 +240,8 @@ export function Hero() {
               Aspiring Software Development Engineer focused on Java programming, data structures & algorithms, and practical backend architecture with verified code contributions to established open-source projects.
             </p>
 
-            {/* Magnetic Action Button */}
-            <div className="hero-cta flex items-center gap-3.5 mb-7">
+            {/* Magnetic Action Buttons */}
+            <div className="hero-cta flex flex-wrap items-center gap-3 mb-7">
               <Magnetic strength={0.26}>
                 <motion.button
                   onClick={() => scrollTo("projects", -84)}
@@ -256,6 +256,19 @@ export function Hero() {
                     aria-hidden="true"
                   />
                 </motion.button>
+              </Magnetic>
+
+              <Magnetic strength={0.22}>
+                <motion.a
+                  href="/Sivaharish_Resume.pdf"
+                  download="Sivaharish_Resume.pdf"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/90 hover:bg-slate-100 text-slate-900 dark:bg-slate-900/90 dark:hover:bg-slate-800 dark:text-white border border-slate-200/90 dark:border-slate-700/80 text-sm font-semibold rounded-xl shadow-sm hover:shadow-md transition-all cursor-pointer group"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  <Download className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:translate-y-0.5 transition-transform" />
+                  <span>Download Resume</span>
+                </motion.a>
               </Magnetic>
             </div>
 

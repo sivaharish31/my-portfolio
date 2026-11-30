@@ -10,6 +10,7 @@ import { Certifications } from "./components/Certifications";
 import { GitHubActivity } from "./components/GitHubActivity";
 import { UnifiedDeveloperIdentity } from "./components/UnifiedDeveloperIdentity";
 import { Interests } from "./components/Interests";
+import { Resume } from "./components/Resume";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { ScrollProgress } from "./components/ScrollProgress";
@@ -36,6 +37,7 @@ function App() {
         <GitHubActivity />
         <UnifiedDeveloperIdentity />
         <Interests />
+        <Resume />
         <Contact />
       </main>
       <Footer />
