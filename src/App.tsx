@@ -7,6 +7,7 @@ import { Projects } from "./components/Projects";
 import { OpenSource } from "./components/OpenSource";
 import { CompetitiveProgramming } from "./components/CompetitiveProgramming";
 import { Certifications } from "./components/Certifications";
+import { Badges } from "./components/Badges";
 import { GitHubActivity } from "./components/GitHubActivity";
 import { UnifiedDeveloperIdentity } from "./components/UnifiedDeveloperIdentity";
 import { Interests } from "./components/Interests";
@@ -34,6 +35,7 @@ function App() {
         <OpenSource />
         <CompetitiveProgramming />
         <Certifications />
+        <Badges />
         <GitHubActivity />
         <UnifiedDeveloperIdentity />
         <Interests />

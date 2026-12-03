@@ -17,7 +17,7 @@ export function Resume() {
       className="py-16 sm:py-20 md:py-24 bg-slate-50/70 dark:bg-slate-950/60 relative overflow-hidden border-y border-slate-200/60 dark:border-slate-800/80 transition-colors duration-300"
       aria-labelledby="resume-heading"
     >
-      <SectionWatermark text="10 // RESUME" align="left" direction="right" />
+      <SectionWatermark text="11 // RESUME" align="left" direction="right" />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 min-w-0">
         {/* Section Header + Primary Actions */}

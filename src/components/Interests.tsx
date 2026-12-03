@@ -26,7 +26,7 @@ export function Interests() {
       className="pt-16 pb-14 sm:py-16 md:py-20 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors duration-300"
       aria-labelledby="interests-heading"
     >
-      <SectionWatermark text="09 // INTERESTS" align="right" direction="left" />
+      <SectionWatermark text="10 // INTERESTS" align="right" direction="left" />
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 min-w-0">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">

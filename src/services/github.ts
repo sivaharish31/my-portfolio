@@ -535,6 +535,15 @@ export interface PlatformSnapshotEntry<T> {
   data: T | null;
 }
 
+export interface SyncedBadgePayload {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  earnedDate?: string | null;
+  verificationUrl?: string | null;
+}
+
 export interface LeetCodeSnapshotData {
   handle: string;
   totalSolved: number;
@@ -545,6 +554,7 @@ export interface LeetCodeSnapshotData {
   contestRating: number | null;
   attendedContestsCount: number;
   badgesCount: number;
+  badges?: SyncedBadgePayload[];
 }
 
 export interface CodeforcesSnapshotData {
@@ -572,6 +582,7 @@ export interface CodeChefSnapshotData {
   stars: string | null;
   globalRank: number | null;
   totalSolved: number | null;
+  badges?: SyncedBadgePayload[];
 }
 
 export interface AtCoderSnapshotData {
@@ -602,6 +613,7 @@ export interface GitHubPlatformData {
   profile: GitHubUser;
   pullRequests: GitHubAuthoredPR[];
   repositories: GitHubRepoSummary[];
+  achievements?: SyncedBadgePayload[];
   contributions: {
     totalLastYear: number;
     days: ContributionDay[];

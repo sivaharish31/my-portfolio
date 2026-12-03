@@ -34,7 +34,7 @@ export function UnifiedDeveloperIdentity() {
       className="pt-16 pb-14 sm:py-16 md:py-20 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors duration-300"
       aria-labelledby="identity-heading"
     >
-      <SectionWatermark text="08 // ECOSYSTEM" align="left" direction="right" />
+      <SectionWatermark text="09 // ECOSYSTEM" align="left" direction="right" />
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 min-w-0">
         {/* Header */}
         <div className="max-w-2xl mb-8">

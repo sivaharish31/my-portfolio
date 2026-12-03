@@ -28,7 +28,7 @@ export function Contact() {
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-3xl pointer-events-none rounded-full" />
       <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-purple-600/10 blur-3xl pointer-events-none rounded-full" />
 
-      <SectionWatermark text="11 // CONTACT" align="left" direction="right" tone="dark" />
+      <SectionWatermark text="12 // CONTACT" align="left" direction="right" tone="dark" />
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 min-w-0">
         <div className="max-w-3xl min-w-0">
           {/* Label */}

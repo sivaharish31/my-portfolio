@@ -69,13 +69,80 @@ function ghHeaders() {
 }
 
 // ── 1. GitHub Fetcher ──────────────────────────────────────────
-async function fetchGitHubData() {
+async function fetchGitHubAchievements(username, prevAchievements = []) {
+  try {
+    const res = await fetchWithRetry(
+      `https://github.com/${encodeURIComponent(username)}?tab=achievements`,
+      { headers: { "User-Agent": "Mozilla/5.0" } },
+      { retries: 1, timeoutMs: 8000 }
+    );
+    const html = await res.text();
+    const rawCards = [
+      ...html.matchAll(
+        /<a[^>]*href="([^"]*achievement=([^"&]+)[^"]*)"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"[^>]*alt="Achievement:\s*([^"]+)"[\s\S]*?<\/a>/g
+      ),
+    ];
+
+    const bySlug = new Map();
+    for (const m of rawCards) {
+      const slug = m[2];
+      if (!slug || bySlug.has(slug)) continue;
+      bySlug.set(slug, {
+        slug,
+        title: m[4].trim(),
+        imageUrl: m[3].trim(),
+        verificationUrl: `https://github.com/${username}?achievement=${encodeURIComponent(slug)}&tab=achievements`,
+      });
+    }
+
+    const achievements = [];
+    for (const item of bySlug.values()) {
+      let description = `GitHub achievement unlocked on @${username}.`;
+      let earnedDate = null;
+      try {
+        const detailRes = await fetchWithRetry(
+          `https://github.com/users/${encodeURIComponent(username)}/achievements/${encodeURIComponent(item.slug)}/detail?hovercard=1`,
+          { headers: { "User-Agent": "Mozilla/5.0", "X-Requested-With": "XMLHttpRequest" } },
+          { retries: 1, timeoutMs: 6000 }
+        );
+        const detailHtml = await detailRes.text();
+        const text = detailHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        const dateMatch = text.match(/Unlocked\s+(\d{4}-\d{2}-\d{2})/i);
+        if (dateMatch) earnedDate = dateMatch[1];
+
+        const descMatch = text.match(
+          new RegExp(`${item.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+@${username}\\s+(.+?)\\s+(?:History|Unlocked)`, "i")
+        );
+        if (descMatch?.[1]) {
+          description = descMatch[1].trim();
+        }
+      } catch {
+        // Keep base achievement card even if hovercard detail fails
+      }
+      achievements.push({
+        id: `github-${item.slug}`,
+        title: item.title,
+        description,
+        imageUrl: item.imageUrl,
+        earnedDate,
+        verificationUrl: item.verificationUrl,
+      });
+    }
+
+    return achievements.length > 0 ? achievements : prevAchievements;
+  } catch {
+    return prevAchievements;
+  }
+}
+
+async function fetchGitHubData(prevData = null) {
   const username = PROFILES.github;
-  const [profileRes, contribRes] = await Promise.all([
+  const [profileRes, contribRes, achievements] = await Promise.all([
     fetchWithRetry(`https://api.github.com/users/${username}`, { headers: ghHeaders() }),
     fetchWithRetry(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, {
       headers: { "User-Agent": "siva-portfolio-sync-bot" },
     }),
+    fetchGitHubAchievements(username, Array.isArray(prevData?.achievements) ? prevData.achievements : []),
   ]);
 
   const profileRaw = await profileRes.json();
@@ -166,6 +233,7 @@ async function fetchGitHubData() {
       },
       pullRequests,
       repositories,
+      achievements,
       contributions: {
         totalLastYear: Number(
           contribRaw?.total?.lastYear ??
@@ -193,7 +261,7 @@ async function fetchLeetCodeData() {
           username
           profile{ ranking }
           submitStats: submitStatsGlobal{ acSubmissionNum{ difficulty count } }
-          badges{ displayName }
+          badges{ id displayName shortName icon creationDate category }
           userCalendar{ submissionCalendar }
         }
         userContestRanking(username:$u){ rating attendedContestsCount globalRanking }
@@ -217,6 +285,17 @@ async function fetchLeetCodeData() {
   }
 
   const contest = json?.data?.userContestRanking;
+  const badges = Array.isArray(user.badges)
+    ? user.badges.map((b) => ({
+        id: `leetcode-${b.id}`,
+        title: String(b.displayName || b.shortName || "").trim(),
+        description: `Earned LeetCode ${String(b.category || "challenge").toLowerCase()} badge (${b.displayName}).`,
+        imageUrl: b.icon?.startsWith("http") ? b.icon : b.icon ? `https://leetcode.com${b.icon}` : "",
+        earnedDate: b.creationDate || null,
+        verificationUrl: `https://leetcode.com/u/${encodeURIComponent(handle)}/`,
+      }))
+    : [];
+
   return {
     status: "success",
     source: "LeetCode GraphQL API",
@@ -229,7 +308,8 @@ async function fetchLeetCodeData() {
       ranking: user.profile?.ranking ? Number(user.profile.ranking) : null,
       contestRating: contest?.rating ? Math.round(Number(contest.rating)) : null,
       attendedContestsCount: contest?.attendedContestsCount ? Number(contest.attendedContestsCount) : 0,
-      badgesCount: Array.isArray(user.badges) ? user.badges.length : 0,
+      badgesCount: badges.length,
+      badges,
     },
   };
 }
@@ -317,6 +397,31 @@ async function fetchCodeChefData() {
   const starRaw = starMatch ? starMatch[1].replace(/&#9733;|&starf;/g, "★").replace(/<[^>]+>/g, "").trim() : "";
   const isPartial = rating === null || totalSolved === null;
 
+  const badgesStart = html.indexOf("<h4>Badges</h4>");
+  const badgesSection =
+    badgesStart !== -1
+      ? html.slice(
+          badgesStart,
+          html.indexOf("</section>", badgesStart) !== -1 ? html.indexOf("</section>", badgesStart) : badgesStart + 6000
+        )
+      : "";
+  const badges = [
+    ...badgesSection.matchAll(
+      /<div class=['"]badge['"]>[\s\S]*?<img[^>]*src=['"]([^'"]+)['"][^>]*>[\s\S]*?<p class=['"]badge__title['"]>([\s\S]*?)<\/p>[\s\S]*?<p class=['"]badge__description['"]>([\s\S]*?)<\/p>/g
+    ),
+  ].map((m, idx) => {
+    const title = m[2].replace(/<[^>]+>/g, "").trim();
+    const description = m[3].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return {
+      id: `codechef-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${idx}`,
+      title,
+      description,
+      imageUrl: m[1].trim(),
+      earnedDate: null,
+      verificationUrl: `https://www.codechef.com/users/${encodeURIComponent(handle)}`,
+    };
+  });
+
   return {
     status: isPartial ? "partial" : "success",
     source: "CodeChef Public Profile",
@@ -327,6 +432,7 @@ async function fetchCodeChefData() {
       stars: starRaw || null,
       globalRank: globalRankMatch ? Number(globalRankMatch[1]) : null,
       totalSolved,
+      badges,
     },
   };
 }
@@ -423,7 +529,7 @@ async function main() {
 
   const nowIso = new Date().toISOString();
   const tasks = {
-    github: fetchGitHubData(),
+    github: fetchGitHubData(previous?.platforms?.github?.data || null),
     leetcode: fetchLeetCodeData(),
     codeforces: fetchCodeforcesData(),
     codechef: simulateFail ? Promise.reject(new Error("Simulated failure for CodeChef")) : fetchCodeChefData(),

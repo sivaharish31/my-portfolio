@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { label: "Open Source", href: "opensource" },
   { label: "Problem Solving", href: "competitive" },
   { label: "Certifications", href: "certifications" },
+  { label: "Badges", href: "badges" },
   { label: "Resume", href: "resume" },
   { label: "Contact", href: "contact" },
 ];

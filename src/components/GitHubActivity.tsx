@@ -122,7 +122,7 @@ export function GitHubActivity() {
       className="pt-16 pb-14 sm:py-16 md:py-20 bg-slate-50/60 dark:bg-slate-950/60 border-t border-slate-200/60 dark:border-slate-800/80 relative overflow-hidden"
       aria-labelledby="github-heading"
     >
-      <SectionWatermark text="07 // GITHUB" align="right" direction="left" />
+      <SectionWatermark text="08 // GITHUB" align="right" direction="left" />
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 min-w-0">
         {/* Header */}
         <div className="max-w-xl mb-8 sm:mb-10">
