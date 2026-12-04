@@ -16,6 +16,27 @@ export const BADGE_FILTER_CATEGORIES: readonly BadgeFilter[] = [
   "Other Verified Achievements",
 ] as const;
 
+export interface FeaturedAchievement {
+  id: string;
+  role: string;
+  organization: string;
+  program: string;
+  year: string;
+  description: string;
+  logoUrl: string;
+}
+
+export const featuredAmbassadorAchievement: FeaturedAchievement = {
+  id: "google-student-ambassador-2026",
+  role: "Google Student Ambassador",
+  organization: "Google",
+  program: "Google Student Ambassador Program 2026",
+  year: "2026",
+  description:
+    "Selected to be part of Google's student ambassador community, with an opportunity to explore emerging technologies, share knowledge and encourage innovation within the student community.",
+  logoUrl: "/logos/google.svg",
+};
+
 export interface EarnedBadge {
   id: string;
   title: string;

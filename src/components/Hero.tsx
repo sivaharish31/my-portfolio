@@ -179,8 +179,8 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center min-w-0">
           {/* Left Column: Personal Brand & Intro (7 cols) */}
           <div className="lg:col-span-7 max-w-2xl min-w-0 w-full">
-            {/* Status Pill */}
-            <div className="mb-5 hero-status">
+            {/* Status & Featured Highlight Pills */}
+            <div className="mb-5 flex flex-wrap items-center gap-2.5 hero-status">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 dark:bg-blue-950/70 border border-blue-200/80 dark:border-blue-800/70 shadow-xs backdrop-blur-sm max-w-full">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
@@ -190,6 +190,23 @@ export function Hero() {
                   Engineering Student · Open-Source Contributor
                 </span>
               </div>
+
+              <button
+                type="button"
+                onClick={() => scrollTo("featured-ambassador", -96)}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700/80 hover:border-blue-400/80 dark:hover:border-blue-500/70 shadow-xs hover:shadow-md backdrop-blur-sm transition-all cursor-pointer group max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <img
+                  src="/logos/google.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 shrink-0"
+                />
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                  Google Student Ambassador 2026
+                </span>
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+              </button>
             </div>
 
             {/* Expressive Masked Word-by-Word Headline */}

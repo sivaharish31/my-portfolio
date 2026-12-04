@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   BADGE_FILTER_CATEGORIES,
+  featuredAmbassadorAchievement,
   mergeEarnedBadges,
   type BadgeFilter,
   type EarnedBadge,
@@ -285,6 +286,81 @@ export function Badges() {
             </span>
           </motion.div>
         </div>
+
+        {/* Featured Achievement: Google Student Ambassador 2026 */}
+        <motion.div
+          id="featured-ambassador"
+          initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10"
+        >
+          <SpotlightCard
+            spotlightColor="rgba(66, 133, 244, 0.14)"
+            tiltStrength={2.5}
+            className="rounded-3xl"
+          >
+            <div className="relative rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+              {/* Google Brand 4-Color Accent Bar */}
+              <div
+                aria-hidden="true"
+                className="h-1.5 w-full"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%)",
+                }}
+              />
+
+              <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6 sm:gap-8">
+                {/* Clean Typographic & Official Google Emblem Presentation */}
+                <div className="relative flex-shrink-0 self-start md:self-center">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-2 rounded-3xl blur-xl opacity-35 pointer-events-none"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, rgba(66,133,244,0.4), rgba(234,67,53,0.28), rgba(251,188,5,0.28), rgba(52,168,83,0.35))",
+                    }}
+                  />
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 shadow-md flex flex-col items-center justify-center p-4">
+                    <img
+                      src={featuredAmbassadorAchievement.logoUrl}
+                      alt={featuredAmbassadorAchievement.organization}
+                      className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
+                    />
+                    <span className="mt-2 font-mono text-[11px] font-bold tracking-wider text-slate-700 dark:text-slate-300">
+                      {featuredAmbassadorAchievement.year}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Achievement Details */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70">
+                      Featured Achievement
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                      {featuredAmbassadorAchievement.organization} · {featuredAmbassadorAchievement.year}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    {featuredAmbassadorAchievement.role}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-400 mt-1 mb-3">
+                    {featuredAmbassadorAchievement.program}
+                  </p>
+
+                  <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                    {featuredAmbassadorAchievement.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </SpotlightCard>
+        </motion.div>
 
         {/* Category Filter Pills */}
         <div

@@ -40,7 +40,7 @@ export const config = {
   // ── About Section ─────────────────────────────────────────
   about: {
     paragraphs: [
-      "I am a Computer Science and Engineering student at St. Joseph's College of Engineering, Chennai (expected graduation 2029), with a strong passion for software engineering and solving real-world engineering problems.",
+      "I am a Computer Science and Engineering student at St. Joseph's College of Engineering, Chennai (expected graduation 2029), and a 2026 Google Student Ambassador with a strong passion for software engineering and solving real-world engineering problems.",
       "My primary programming language is Java. I actively work on developing my core programming fundamentals, data structures and algorithms, and practical software design skills.",
       "I am deeply interested in backend engineering, system design, and open-source development. I believe that good software is reliable, maintainable, and engineered with clarity.",
       "Rather than only building isolated demos, I actively explore established open-source codebases from organizations like Google, AWS, Microsoft, Netflix, and IBM—debugging complex issues and contributing tested code improvements.",
