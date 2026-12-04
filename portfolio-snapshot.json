@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T18:22:29.760Z",
+  "generatedAt": "2026-12-04T09:47:22.476Z",
   "platforms": {
     "github": {
       "status": "success",
       "source": "GitHub REST API & Contributions API",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "profile": {
@@ -487,8 +487,34 @@
             "updated_at": "2026-11-12T15:56:40Z"
           }
         ],
+        "achievements": [
+          {
+            "id": "github-starstruck",
+            "title": "Starstruck",
+            "description": "created a repository that has many stars.",
+            "imageUrl": "https://github.githubassets.com/assets/starstruck-default-b6610abad518.png",
+            "earnedDate": "2026-11-09",
+            "verificationUrl": "https://github.com/sivaharish31?achievement=starstruck&tab=achievements"
+          },
+          {
+            "id": "github-pair-extraordinaire",
+            "title": "Pair Extraordinaire",
+            "description": "coauthored commits on merged pull requests.",
+            "imageUrl": "https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png",
+            "earnedDate": "2026-10-18",
+            "verificationUrl": "https://github.com/sivaharish31?achievement=pair-extraordinaire&tab=achievements"
+          },
+          {
+            "id": "github-pull-shark",
+            "title": "Pull Shark",
+            "description": "opened pull requests that have been merged.",
+            "imageUrl": "https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png",
+            "earnedDate": "2026-10-12",
+            "verificationUrl": "https://github.com/sivaharish31?achievement=pull-shark&tab=achievements"
+          }
+        ],
         "contributions": {
-          "totalLastYear": 89,
+          "totalLastYear": 90,
           "days": [
             {
               "date": "2025-11-30",
@@ -2334,6 +2360,11 @@
               "date": "2026-12-03",
               "count": 0,
               "level": 0
+            },
+            {
+              "date": "2026-12-04",
+              "count": 1,
+              "level": 1
             }
           ]
         }
@@ -2342,8 +2373,8 @@
     "leetcode": {
       "status": "success",
       "source": "LeetCode GraphQL API",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "handle": "SivaHarish_S",
@@ -2354,14 +2385,32 @@
         "ranking": 952589,
         "contestRating": 1443,
         "attendedContestsCount": 11,
-        "badgesCount": 2
+        "badgesCount": 2,
+        "badges": [
+          {
+            "id": "leetcode-11005089",
+            "title": "100 Days Badge 2026",
+            "description": "Earned LeetCode annual badge (100 Days Badge 2026).",
+            "imageUrl": "https://assets.leetcode.com/static_assets/others/100_1080_1080.png",
+            "earnedDate": "2026-11-12",
+            "verificationUrl": "https://leetcode.com/u/SivaHarish_S/"
+          },
+          {
+            "id": "leetcode-9787365",
+            "title": "50 Days Badge 2026",
+            "description": "Earned LeetCode annual badge (50 Days Badge 2026).",
+            "imageUrl": "https://assets.leetcode.com/static_assets/others/50_1080_1080.png",
+            "earnedDate": "2026-03-19",
+            "verificationUrl": "https://leetcode.com/u/SivaHarish_S/"
+          }
+        ]
       }
     },
     "codeforces": {
       "status": "success",
       "source": "Codeforces Official API",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "handle": "sivaharish",
@@ -2410,8 +2459,8 @@
     "codechef": {
       "status": "success",
       "source": "CodeChef Public Profile",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "handle": "sivaharish_31",
@@ -2419,14 +2468,32 @@
         "maxRating": 1385,
         "stars": "★",
         "globalRank": null,
-        "totalSolved": 161
+        "totalSolved": 161,
+        "badges": [
+          {
+            "id": "codechef-contest-contender-bronze-badge-0",
+            "title": "Contest Contender - Bronze Badge",
+            "description": "Received for participating in 5 Contests",
+            "imageUrl": "https://cdn.codechef.com/images/badges/contest/bronze.svg",
+            "earnedDate": null,
+            "verificationUrl": "https://www.codechef.com/users/sivaharish_31"
+          },
+          {
+            "id": "codechef-problem-solver-bronze-badge-1",
+            "title": "Problem Solver - Bronze Badge",
+            "description": "Received for solving 50 Problems",
+            "imageUrl": "https://cdn.codechef.com/images/badges/problem/bronze.svg",
+            "earnedDate": null,
+            "verificationUrl": "https://www.codechef.com/users/sivaharish_31"
+          }
+        ]
       }
     },
     "atcoder": {
       "status": "success",
       "source": "AtCoder Official History JSON",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "handle": "sivaharish31",
@@ -2476,8 +2543,8 @@
     "codolio": {
       "status": "success",
       "source": "Codolio Public API",
-      "lastUpdated": "2026-12-03T18:22:29.760Z",
-      "lastSuccessfulUpdate": "2026-12-03T18:22:29.760Z",
+      "lastUpdated": "2026-12-04T09:47:22.476Z",
+      "lastSuccessfulUpdate": "2026-12-04T09:47:22.476Z",
       "error": null,
       "data": {
         "handle": "Sivaharish",
